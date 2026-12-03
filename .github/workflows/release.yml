@@ -211,7 +211,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Create the multi-arch image
         id: cpu
         env:
@@ -228,14 +228,14 @@ jobs:
           cosign sign --yes "${IMAGE}@${{ steps.cpu.outputs.digest }}"
           cosign sign --yes "${IMAGE}@${{ steps.cpu.outputs.cuda }}"
       - name: SBOM (CPU image)
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: ${{ env.IMAGE }}@${{ steps.cpu.outputs.digest }}
           format: spdx-json
           output-file: lisa-llm-image-${{ needs.check.outputs.version }}.spdx.json
           upload-artifact: false
       - name: SBOM (CUDA image)
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: ${{ env.IMAGE }}@${{ steps.cpu.outputs.cuda }}
           format: spdx-json
@@ -282,7 +282,7 @@ jobs:
           pattern: "{binaries-*,sbom-images}"
           path: dist
           merge-multiple: true
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Sign the archives (keyless)
         run: |
           for archive in dist/*.tar.gz; do
