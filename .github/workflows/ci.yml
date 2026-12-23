@@ -42,7 +42,7 @@ jobs:
         run: |
           read -ra packages <<< "$APT_PACKAGES"
           sudo apt-get update && sudo apt-get install -y --no-install-recommends "${packages[@]}"
-      - uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
+      - uses: hendrikmuhs/ccache-action@d13549f86cd58e3d99fb3f66158fef93990948af # v1.2.28
         with:
           key: ${{ matrix.compiler.name }}-${{ matrix.preset }}
       - name: Download test model
